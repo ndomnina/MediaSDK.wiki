@@ -87,7 +87,8 @@ To schedule on ``/dev/dri/renderD129``::
 
 To schedule on ``N``::
 
-  ffmpeg.exe -hwaccel qsv -qsv_device N -c:v h264_qsv -i AUD_MW_E.264 -vf hwdownload,format=nv12 -pix_fmt yuv420p -y out.yuv
+  ffmpeg.exe -hwaccel qsv -qsv_device N -c:v h264_qsv \
+    -i AUD_MW_E.264 -vf hwdownload,format=nv12 -pix_fmt yuv420p -y out.yuv
 
 Where ``N`` is the GPU index (0,1,...).
 
@@ -108,7 +109,7 @@ To schedule on ``/dev/dri/renderD129``::
 
 **Windows**
 
-To schedule on ``N``(DirectX 9)::
+To schedule on ``N`` (DirectX 9)::
 
   ffmpeg.exe -init_hw_device dxva2=intel:N -init_hw_device qsv@intel -f rawvideo \
     -pix_fmt yuv420p -s:v 176x144 -i AUD_MW_E.yuv -c:v h264_qsv -y out.h264
