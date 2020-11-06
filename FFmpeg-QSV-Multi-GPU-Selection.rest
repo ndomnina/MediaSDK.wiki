@@ -66,6 +66,8 @@ To schedule on ``N`` (DirectX 11)::
 
 Where ``N`` is the GPU index (0,1,...).
 
+ffmpeg does not currently support DirectX 11 for qsv. You can apply this `patch <https://github.com/HandBrake/HandBrake/blob/master/contrib/ffmpeg/A00-qsv-dx11-ffmpeg43.patch>`_ to enable it.
+
 Decoding
 --------
 
@@ -117,6 +119,8 @@ To schedule on ``N`` (DirectX 11)::
     -pix_fmt yuv420p -s:v 176x144 -i AUD_MW_E.yuv -c:v h264_qsv -y out.h264
 
 Where ``N`` is the GPU index (0,1,...).
+
+ffmpeg does not currently support DirectX 11 for qsv. You can apply this `patch <https://github.com/HandBrake/HandBrake/blob/master/contrib/ffmpeg/A00-qsv-dx11-ffmpeg43.patch>`_ to enable it.
 
 Encoding w/ YUV HW Upload
 -------------------------
