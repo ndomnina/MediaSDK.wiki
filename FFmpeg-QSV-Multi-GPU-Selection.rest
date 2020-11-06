@@ -23,6 +23,8 @@ on how to achieve better quality and performance with ffmpeg-qsv.
 Transcoding w/ QSV Decoder in Pipeline
 --------------------------------------
 
+**Linux**
+
 To schedule on ``/dev/dri/renderD128``::
 
   ffmpeg -hwaccel qsv -qsv_device /dev/dri/renderD128 -c:v h264_qsv -i AUD_MW_E.264 -c:v h264_qsv -y out.264
@@ -31,8 +33,18 @@ To schedule on ``/dev/dri/renderD129``::
 
   ffmpeg -hwaccel qsv -qsv_device /dev/dri/renderD129 -c:v h264_qsv -i AUD_MW_E.264 -c:v h264_qsv -y out.264
 
+**Windows**
+
+To schedule on ``N``::
+
+  ffmpeg.exe -hwaccel qsv -qsv_device N -c:v h264_qsv -i AUD_MW_E.264 -c:v h264_qsv -y out.264
+
+Where ``N`` is the GPU index (0,1,...).
+
 Transcoding w/o QSV Decoder in Pipeline
 ---------------------------------------
+
+**Linux**
 
 To schedule on ``/dev/dri/renderD128``::
 
@@ -42,8 +54,22 @@ To schedule on ``/dev/dri/renderD129``::
 
   ffmpeg -init_hw_device vaapi=va:/dev/dri/renderD129 -init_hw_device qsv=hw@va -c:v h264 -i AUD_MW_E.264 -c:v h264_qsv -y out.264
 
+**Windows**
+
+To schedule on ``N`` (DirectX 9)::
+
+  ffmpeg.exe -init_hw_device dxva2=intel:N -init_hw_device qsv@intel -c:v h264 -i AUD_MW_E.264 -c:v h264_qsv -y out.264
+
+To schedule on ``N`` (DirectX 11)::
+
+  ffmpeg.exe -init_hw_device d3d11va=intel:N -init_hw_device qsv@intel -c:v h264 -i AUD_MW_E.264 -c:v h264_qsv -y out.264
+
+Where ``N`` is the GPU index (0,1,...).
+
 Decoding
 --------
+
+**Linux**
 
 To schedule on ``/dev/dri/renderD128``::
 
@@ -55,8 +81,18 @@ To schedule on ``/dev/dri/renderD129``::
   ffmpeg -hwaccel qsv -qsv_device /dev/dri/renderD129 \
     -c:v h264_qsv -i AUD_MW_E.264 -vf hwdownload,format=nv12 -pix_fmt yuv420p -y out.yuv
 
+**Windows**
+
+To schedule on ``N``::
+
+  ffmpeg.exe -hwaccel qsv -qsv_device N -c:v h264_qsv -i AUD_MW_E.264 -vf hwdownload,format=nv12 -pix_fmt yuv420p -y out.yuv
+
+Where ``N`` is the GPU index (0,1,...).
+
 Encoding
 --------
+
+**Linux**
 
 To schedule on ``/dev/dri/renderD128``::
 
@@ -68,8 +104,24 @@ To schedule on ``/dev/dri/renderD129``::
   ffmpeg -init_hw_device vaapi=va:/dev/dri/renderD129 -init_hw_device qsv=hw@va \
     -f rawvideo -pix_fmt yuv420p -s:v 176x144 -i AUD_MW_E.yuv -c:v h264_qsv -y out.h264
 
+**Windows**
+
+To schedule on ``N``(DirectX 9)::
+
+  ffmpeg.exe -init_hw_device dxva2=intel:N -init_hw_device qsv@intel -f rawvideo \
+    -pix_fmt yuv420p -s:v 176x144 -i AUD_MW_E.yuv -c:v h264_qsv -y out.h264
+
+To schedule on ``N`` (DirectX 11)::
+
+  ffmpeg.exe -init_hw_device d3d11va=intel:N -init_hw_device qsv@intel -f rawvideo \
+    -pix_fmt yuv420p -s:v 176x144 -i AUD_MW_E.yuv -c:v h264_qsv -y out.h264
+
+Where ``N`` is the GPU index (0,1,...).
+
 Encoding w/ YUV HW Upload
 -------------------------
+
+**Linux**
 
 To schedule on ``/dev/dri/renderD128``::
 
@@ -119,6 +171,8 @@ case (which in case of QSV uses GPU to copy frames in system memory to video mem
 
 How to check which GPU is loaded?
 ---------------------------------
+
+**Linux**
 
 Before we will dive into specific ffmpeg command lines exploring device selection options, let's
 consider how we can check that selected GPU is actually loaded? For that we can use Linux perf
@@ -182,6 +236,10 @@ Running this script in parallel to ffmpeg examples given below you can check ont
 workload was actually scheduled.
 
 For mode details on Linux perf usage refer to `Performance monitoring and debug w/ Linux perf <https://github.com/Intel-Media-SDK/MediaSDK/wiki/Performance-monitoring-and-debug#linux-perf>`_.
+
+**Windows**
+
+For Windows we can check that selected GPU is actually loaded with Task manager. The performance tab displays all available GPUs and their loading.
 
 Links
 -----
