@@ -244,7 +244,7 @@ For mode details on Linux perf usage refer to `Performance monitoring and debug 
 
 **Windows**
 
-For Windows we can check that selected GPU is actually loaded with Task manager. The performance tab displays all available GPUs and their loading.
+For Windows we can check that selected GPU is actually loaded with Task Manager. The performance tab displays all available GPUs and their loading.
 
 Links
 -----
