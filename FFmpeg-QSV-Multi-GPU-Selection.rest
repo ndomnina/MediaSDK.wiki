@@ -35,11 +35,15 @@ To schedule on ``/dev/dri/renderD129``::
 
 **Windows**
 
-To schedule on ``N``::
+To schedule on ``0-th`` GPU::
 
-  ffmpeg.exe -hwaccel qsv -qsv_device N -c:v h264_qsv -i AUD_MW_E.264 -c:v h264_qsv -y out.264
+  ffmpeg.exe -hwaccel qsv -qsv_device 0 -c:v h264_qsv -i AUD_MW_E.264 -c:v h264_qsv -y out.264
 
-Where ``N`` is the GPU index (0,1,...).
+To schedule on ``1-th`` GPU::
+
+  ffmpeg.exe -hwaccel qsv -qsv_device 1 -c:v h264_qsv -i AUD_MW_E.264 -c:v h264_qsv -y out.264
+
+The order in which the GPUs are in the system can be seen in the Task Manager, performance tab.
 
 Transcoding w/o QSV Decoder in Pipeline
 ---------------------------------------
@@ -56,17 +60,15 @@ To schedule on ``/dev/dri/renderD129``::
 
 **Windows**
 
-To schedule on ``N`` (DirectX 9)::
+To schedule on ``0-th`` GPU::
 
-  ffmpeg.exe -init_hw_device dxva2=intel:N -init_hw_device qsv@intel -c:v h264 -i AUD_MW_E.264 -c:v h264_qsv -y out.264
+  ffmpeg.exe -init_hw_device dxva2=intel:0 -init_hw_device qsv@intel -c:v h264 -i AUD_MW_E.264 -c:v h264_qsv -y out.264
 
-To schedule on ``N`` (DirectX 11)::
+To schedule on ``1-th`` GPU::
 
-  ffmpeg.exe -init_hw_device d3d11va=intel:N -init_hw_device qsv@intel -c:v h264 -i AUD_MW_E.264 -c:v h264_qsv -y out.264
+  ffmpeg.exe -init_hw_device dxva2=intel:1 -init_hw_device qsv@intel -c:v h264 -i AUD_MW_E.264 -c:v h264_qsv -y out.264
 
-Where ``N`` is the GPU index (0,1,...).
-
-ffmpeg does not currently support DirectX 11 for qsv. You can apply this `patch <https://github.com/HandBrake/HandBrake/blob/master/contrib/ffmpeg/A00-qsv-dx11-ffmpeg43.patch>`_ to enable it.
+The order in which the GPUs are in the system can be seen in the Task Manager, performance tab.
 
 Decoding
 --------
@@ -85,12 +87,17 @@ To schedule on ``/dev/dri/renderD129``::
 
 **Windows**
 
-To schedule on ``N``::
+To schedule on ``0-th`` GPU::
 
-  ffmpeg.exe -hwaccel qsv -qsv_device N -c:v h264_qsv \
+  ffmpeg.exe -hwaccel qsv -qsv_device 0 -c:v h264_qsv \
     -i AUD_MW_E.264 -vf hwdownload,format=nv12 -pix_fmt yuv420p -y out.yuv
 
-Where ``N`` is the GPU index (0,1,...).
+To schedule on ``1-th`` GPU::
+
+  ffmpeg.exe -hwaccel qsv -qsv_device 1 -c:v h264_qsv \
+    -i AUD_MW_E.264 -vf hwdownload,format=nv12 -pix_fmt yuv420p -y out.yuv
+
+The order in which the GPUs are in the system can be seen in the Task Manager, performance tab.
 
 Encoding
 --------
@@ -109,19 +116,17 @@ To schedule on ``/dev/dri/renderD129``::
 
 **Windows**
 
-To schedule on ``N`` (DirectX 9)::
+To schedule on ``0-th`` GPU::
 
-  ffmpeg.exe -init_hw_device dxva2=intel:N -init_hw_device qsv@intel -f rawvideo \
+  ffmpeg.exe -init_hw_device dxva2=intel:0 -init_hw_device qsv@intel -f rawvideo \
     -pix_fmt yuv420p -s:v 176x144 -i AUD_MW_E.yuv -c:v h264_qsv -y out.h264
 
-To schedule on ``N`` (DirectX 11)::
+To schedule on ``1-th`` GPU::
 
-  ffmpeg.exe -init_hw_device d3d11va=intel:N -init_hw_device qsv@intel -f rawvideo \
+  ffmpeg.exe -init_hw_device dxva2=intel:1 -init_hw_device qsv@intel -f rawvideo \
     -pix_fmt yuv420p -s:v 176x144 -i AUD_MW_E.yuv -c:v h264_qsv -y out.h264
 
-Where ``N`` is the GPU index (0,1,...).
-
-ffmpeg does not currently support DirectX 11 for qsv. You can apply this `patch <https://github.com/HandBrake/HandBrake/blob/master/contrib/ffmpeg/A00-qsv-dx11-ffmpeg43.patch>`_ to enable it.
+The order in which the GPUs are in the system can be seen in the Task Manager, performance tab.
 
 Encoding w/ YUV HW Upload
 -------------------------
